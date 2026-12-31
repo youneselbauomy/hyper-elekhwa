@@ -796,8 +796,13 @@
             void tag.offsetWidth;
             tag.classList.add("is-swinging");
           }
-          el.cursorRing.classList.add("is-add");
         });
+
+        const mediaBox = card.querySelector(".card-media");
+        if (mediaBox) {
+          mediaBox.addEventListener("mouseenter", () => el.cursorRing.classList.add("is-add"));
+          mediaBox.addEventListener("mouseleave", () => el.cursorRing.classList.remove("is-add"));
+        }
 
         card.addEventListener("mousemove", (e) => {
           const r = card.getBoundingClientRect();
@@ -1450,22 +1455,23 @@
         });
       });
 
-      // Desktop trailing cursor ring (keeps native cursor visible)
+      // Desktop trailing cursor ring (keeps native cursor visible, subtle & never blocks controls)
       let cx = -100, cy = -100, tx = -100, ty = -100;
       document.addEventListener("mousemove", (e) => {
         tx = e.clientX;
         ty = e.clientY;
         el.cursorRing.classList.add("is-visible");
-        const isInput = e.target.closest("input, textarea, [contenteditable]");
-        el.cursorRing.classList.toggle("is-hidden", Boolean(isInput));
+        const hideOver = e.target.closest("input, textarea, [contenteditable], button, a, .cart-drawer");
+        el.cursorRing.classList.toggle("is-hidden", Boolean(hideOver));
       });
+      document.addEventListener("mousedown", () => el.cursorRing.classList.add("is-pressed"));
+      document.addEventListener("mouseup", () => el.cursorRing.classList.remove("is-pressed"));
       document.addEventListener("mouseleave", () => el.cursorRing.classList.remove("is-visible"));
 
       function tickCursor() {
-        cx += (tx - cx) * 0.16;
-        cy += (ty - cy) * 0.16;
-        const half = el.cursorRing.offsetWidth / 2;
-        el.cursorRing.style.transform = `translate3d(${cx - half}px, ${cy - half}px, 0)`;
+        cx += (tx - cx) * 0.24;
+        cy += (ty - cy) * 0.24;
+        el.cursorRing.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
         requestAnimationFrame(tickCursor);
       }
       requestAnimationFrame(tickCursor);
