@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>هايبر الإخوة | بيع بأسعار الجملة - سوبر ماركت في فيصل والهرم 24 ساعة</title>
   <meta
     name="description"
@@ -12,7 +12,10 @@
     name="keywords"
     content="هايبر الإخوة, سوبر ماركت في فيصل, هايبر ماركت الهرم, توصيل بقالة فيصل, عروض سوبر ماركت الجيزة, بيع بأسعار الجملة, الطوابق فيصل, دائري مدينة النور"
   />
-  <meta name="theme-color" content="#14532d" />
+  <meta name="theme-color" content="#0F5132" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/images/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
@@ -24,13 +27,16 @@
   />
   <meta property="og:image" content="assets/images/logo.png" />
 
-  <!-- Arabic Font: Cairo -->
+  <!-- Google Fonts: Lalezar (Display & Prices) + Tajawal (Body 400 & 700) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap"
     rel="stylesheet"
   />
+
+  <!-- Preload hero LCP image -->
+  <link rel="preload" as="image" href="assets/images/egg-tray-stage.webp" type="image/webp" />
 
   <link rel="stylesheet" href="styles/main.css" />
 
@@ -55,23 +61,32 @@
   </script>
 </head>
 <body>
-  <!-- شريط علوي ثابت -->
-  <header class="site-header" id="top">
+  <!-- شريط تقدم التمرير -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- حلقة المؤشر المخصصة للكمبيوتر فقط -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-ring-text">أضف</span>
+  </div>
+
+  <!-- إعلان لقارئ الشاشة -->
+  <div class="sr-only" id="srAnnouncer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 1. الهيدر -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="هايبر الإخوة - الصفحة الرئيسية">
-        <img src="assets/images/logo.png" alt="شعار هايبر الإخوة" class="brand-logo" width="112" height="56" />
-        <div class="brand-text">
-          <span class="brand-name">هايبر الإخوة</span>
-          <span class="brand-tagline">بيع بأسعار الجملة</span>
-        </div>
+        <span class="brand-logo-wrap">
+          <img src="assets/images/logo.png" alt="شعار هايبر الإخوة" class="brand-logo" width="96" height="48" />
+        </span>
       </a>
 
-      <nav class="main-nav" aria-label="التنقل الرئيسي">
-        <a href="#offers">العروض</a>
-        <a href="#categories">الأقسام</a>
-        <a href="#how-to-order">طريقة الطلب</a>
-        <a href="#about">من نحن</a>
-        <a href="#contact">تواصل معنا</a>
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#offers-section" class="nav-link">العروض</a>
+        <a href="#home-list" class="nav-link">قائمة البيت</a>
+        <a href="#how-to-order" class="nav-link">إزاي تطلب</a>
+        <a href="#contact" class="nav-link">كلمنا</a>
+        <span class="nav-underline" id="navUnderline" aria-hidden="true"></span>
       </nav>
 
       <div class="header-actions">
@@ -79,26 +94,28 @@
           href="https://wa.me/201116005207"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-whatsapp-sm"
-          aria-label="تواصل عبر واتساب"
+          class="btn-header-wa"
+          aria-label="واتساب الطلبات"
         >
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.88-9.89 9.88Z"/>
           </svg>
-          <span class="hide-mobile">واتساب</span>
+          <span class="hide-sm">واتساب</span>
         </a>
 
         <button
           type="button"
           class="cart-trigger"
           id="openCartBtn"
-          aria-label="فتح سلة الطلبات"
+          aria-label="فتح السلة"
+          aria-haspopup="dialog"
+          aria-controls="cartDrawer"
         >
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 6h15l-1.5 9h-12zM6 6 5 3H2m7 18a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>
+          <svg class="icon cart-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 6h15l-1.5 9h-12zM6 6 5 3H2m7 18a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>
           </svg>
-          <span class="cart-trigger-label hide-mobile">السلة</span>
-          <span class="cart-badge" id="headerCartCount" aria-live="polite">0</span>
+          <span class="hide-sm">السلة</span>
+          <span class="cart-badge" id="headerCartCount">0</span>
         </button>
 
         <button
@@ -110,323 +127,450 @@
           aria-controls="mobileNav"
         >
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+            <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- قائمة الموبايل المنسدلة -->
-    <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال" hidden>
-      <a href="#offers">العروض الحالية</a>
-      <a href="#categories">الأقسام والبحث</a>
-      <a href="#how-to-order">طريقة الطلب</a>
-      <a href="#about">من نحن</a>
-      <a href="#contact">تواصل معنا</a>
+    <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الموبايل" hidden>
+      <a href="#offers-section">العروض</a>
+      <a href="#home-list">قائمة البيت</a>
+      <a href="#how-to-order">إزاي تطلب</a>
+      <a href="#contact">كلمنا</a>
     </nav>
   </header>
 
-  <main>
-    <!-- الواجهة الرئيسية (Hero) -->
-    <section class="hero">
+  <main id="top">
+    <!-- 2. الواجهة الرئيسية + مسرح المنتجات -->
+    <section class="hero" id="heroSection">
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-badges">
-            <span class="pill pill-gold">
-              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
-                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/>
-              </svg>
-              مفتوح 24 ساعة
-            </span>
-            <span class="pill pill-light">
-              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zm11 3h4l3 3v3h-7v-6zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
-              </svg>
-              توصيل للمنزل
-            </span>
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>بيع بأسعار الجملة</span>
           </div>
+          <h1 class="hero-title">هايبر الإخوة</h1>
+          <p class="hero-sub">مفتوح 24 ساعة، ونوصل لحد البيت</p>
 
-          <h1 class="hero-title">
-            هايبر الإخوة
-            <span class="hero-subtitle">بيع بأسعار الجملة</span>
-          </h1>
-
-          <p class="hero-desc">
-            كل احتياجات بيتك من السلع الغذائية والاستهلاكية بأقل سعر في فيصل والهرم.
-            اختر عروضك من الموقع وأرسل طلبك على واتساب في ثوانٍ ليصلك حتى باب البيت.
-          </p>
-
-          <div class="hero-ctas">
-            <a href="#offers" class="btn btn-primary btn-lg">
-              شاهد العروض
-            </a>
-            <button type="button" class="btn btn-accent btn-lg" id="heroOrderNowBtn">
-              اطلب الآن
-            </button>
+          <div class="hero-ctas hero-ctas-desktop">
+            <a href="#offers-section" class="btn btn-primary btn-lg">شوف العروض</a>
+            <a href="#home-list" class="btn btn-yellow-outline btn-lg">اكتب طلبات البيت</a>
           </div>
-
-          <p class="hero-location">
-            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>
-            </svg>
-            حمد ياسين، الطوابق، فيصل، دائري مدينة النور، الهرم، الجيزة
-          </p>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-logo-card">
-            <img
-              src="assets/images/logo.png"
-              alt="شعار هايبر الإخوة - بيع بأسعار الجملة"
-              class="hero-logo-img"
-              width="340"
-              height="170"
-            />
-            <div class="hero-highlights">
-              <div class="highlight-item">
-                <strong>24 ساعة</strong>
-                <span>خدمة يومية مستمرة</span>
-              </div>
-              <div class="highlight-divider" aria-hidden="true"></div>
-              <div class="highlight-item">
-                <strong>أسعار الجملة</strong>
-                <span>عروض حقيقية ومباشرة</span>
-              </div>
-            </div>
+        <!-- مسرح المنتجات التفاعلي -->
+        <div class="hero-stage-wrap">
+          <div class="hero-stage" id="heroStage" aria-label="أبرز عروض هايبر الإخوة">
+            <div class="stage-spotlight" id="stageSpotlight" aria-hidden="true"></div>
+
+            <!-- طبقة 1: البيض -->
+            <button
+              type="button"
+              class="stage-item stage-item-1"
+              data-depth="24"
+              data-target-offer="egg-tray"
+              aria-label="طبق بيض 30 بيضة بسعر 100 جنيه"
+            >
+              <span class="stage-tag swing-tag">
+                <span class="tag-hole" aria-hidden="true"></span>
+                <strong>100</strong><small>جنيه</small>
+              </span>
+              <img
+                src="assets/images/egg-tray-stage.webp"
+                alt="طبق بيض 30 بيضة"
+                width="240"
+                height="96"
+                fetchpriority="high"
+              />
+              <span class="stage-shadow" aria-hidden="true"></span>
+              <span class="stage-caption">طبق بيض 30 بيضة</span>
+            </button>
+
+            <!-- طبقة 2: اللانشون -->
+            <button
+              type="button"
+              class="stage-item stage-item-2"
+              data-depth="16"
+              data-target-offer="luncheon"
+              aria-label="3 علب لانشون بوردن بسعر 100 جنيه"
+            >
+              <span class="stage-tag swing-tag">
+                <span class="tag-hole" aria-hidden="true"></span>
+                <strong>100</strong><small>جنيه</small>
+              </span>
+              <img
+                src="assets/images/luncheon-stage.webp"
+                alt="3 علب لانشون بوردن"
+                width="165"
+                height="124"
+              />
+              <span class="stage-shadow" aria-hidden="true"></span>
+              <span class="stage-caption">3 لانشون بوردن</span>
+            </button>
+
+            <!-- طبقة 3: التونة -->
+            <button
+              type="button"
+              class="stage-item stage-item-3"
+              data-depth="12"
+              data-target-offer="tuna"
+              aria-label="3 علب تونة بسعر 100 جنيه"
+            >
+              <span class="stage-tag swing-tag">
+                <span class="tag-hole" aria-hidden="true"></span>
+                <strong>100</strong><small>جنيه</small>
+              </span>
+              <img
+                src="assets/images/tuna-stage.webp"
+                alt="3 علب تونة"
+                width="155"
+                height="95"
+              />
+              <span class="stage-shadow" aria-hidden="true"></span>
+              <span class="stage-caption">3 علب تونة</span>
+            </button>
+
+            <!-- طبقة 4: الزبادي -->
+            <button
+              type="button"
+              class="stage-item stage-item-4"
+              data-depth="8"
+              data-target-offer="yogurt"
+              aria-label="6 علب زبادي جهينة بسعر 45 جنيه"
+            >
+              <span class="stage-tag swing-tag">
+                <span class="tag-hole" aria-hidden="true"></span>
+                <strong>45</strong><small>جنيه</small>
+              </span>
+              <img
+                src="assets/images/yogurt-stage.webp"
+                alt="6 علب زبادي جهينة (5+1)"
+                width="155"
+                height="116"
+              />
+              <span class="stage-shadow" aria-hidden="true"></span>
+              <span class="stage-caption">6 زبادي جهينة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- أزرار الموبايل أسفل المنتجات مباشرة -->
+        <div class="hero-ctas hero-ctas-mobile">
+          <a href="#offers-section" class="btn btn-primary btn-lg">شوف العروض</a>
+          <a href="#home-list" class="btn btn-yellow-outline btn-lg">اكتب طلبات البيت</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. شريط العروض المتحرك المائل -->
+    <section class="ticker-band" aria-label="شريط العروض المتحرك">
+      <div class="ticker-tilt">
+        <div class="ticker-viewport" id="tickerViewport">
+          <div class="ticker-track" id="tickerTrack"></div>
+        </div>
+        <button
+          type="button"
+          class="ticker-toggle"
+          id="tickerToggleBtn"
+          aria-label="إيقاف شريط العروض"
+          aria-pressed="false"
+        >
+          ❚❚
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. شريط الأقسام والبحث الثابت -->
+    <section class="catalog-sticky-bar" id="catalogBar" aria-label="الأقسام والبحث">
+      <div class="container catalog-bar-inner">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m20 20-3.5-3.5"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="بتدور على إيه؟"
+            autocomplete="off"
+            aria-label="بتدور على إيه؟"
+          />
+          <button type="button" class="search-clear" id="clearSearchBtn" hidden aria-label="امسح البحث">
+            امسح البحث
+          </button>
+        </div>
+
+        <div class="cats-scroll-wrap">
+          <div class="cats-track" id="categoriesTrack" role="tablist" aria-label="أقسام العروض">
+            <span class="cat-slider" id="catSlider" aria-hidden="true"></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- قسم الأقسام والبحث -->
-    <section class="section section-catalog" id="categories">
+    <!-- 5. شبكة العروض + أدوات التوفير الممتعة -->
+    <section class="section section-offers" id="offers-section">
       <div class="container">
-        <div class="section-header">
+        <div class="offers-head">
           <div>
-            <span class="section-eyebrow">تصفح بسهولة</span>
-            <h2 class="section-title" id="offers">العروض الحالية والأقسام</h2>
+            <h2 class="section-title">عروض هايبر الإخوة</h2>
+            <p class="section-note">العروض حتى نفاد الكمية أو تغيير الأسعار</p>
           </div>
-          <p class="section-subtitle">
-            اختر القسم أو ابحث باسم المنتج، ثم أضف ما تحتاجه إلى السلة.
-          </p>
-        </div>
 
-        <!-- شريط البحث -->
-        <div class="catalog-controls">
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/>
-            </svg>
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="ابحث عن منتج... (مثال: بيض، تونة، زبادي، لانشون، مكرونة)"
-              autocomplete="off"
-              aria-label="ابحث في العروض والمنتجات"
-            />
-            <button type="button" class="search-clear" id="clearSearchBtn" hidden aria-label="مسح البحث">
-              ✕
+          <!-- أدوات التوفير دون خداع (صيد الخصم + ميزانيتك) -->
+          <div class="fun-tools">
+            <button type="button" class="btn btn-tool" id="bestDealBtn">
+              وريني أكبر توفير
+            </button>
+            <button type="button" class="btn btn-tool" id="toggleBudgetBtn" aria-expanded="false" aria-controls="budgetPanel">
+              ميزانيتك كام؟
             </button>
           </div>
-
-          <!-- أزرار فلترة الأقسام -->
-          <div class="category-pills" id="categoryPills" role="tablist" aria-label="أقسام المنتجات"></div>
         </div>
 
-        <!-- تنبيه صلاحية العروض -->
-        <div class="disclaimer-bar" role="note">
-          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v5m0 3.5h.01"/>
-          </svg>
-          <span id="disclaimerText">العروض سارية حتى نفاد الكمية أو تغيير الأسعار (يُراجع بواسطة إدارة المحل).</span>
+        <!-- لوحة ميزانيتك -->
+        <div class="budget-panel" id="budgetPanel" hidden>
+          <form class="budget-form" id="budgetForm">
+            <label for="budgetInput">اكتب المبلغ بالجنيه ونقترحلك عروض حقيقية على قده:</label>
+            <div class="budget-input-row">
+              <input
+                type="number"
+                id="budgetInput"
+                min="10"
+                max="5000"
+                step="5"
+                placeholder="مثال: 150"
+                inputmode="numeric"
+              />
+              <button type="submit" class="btn btn-primary">اقترحلي</button>
+            </div>
+          </form>
+          <div class="budget-result" id="budgetResult" hidden></div>
         </div>
 
-        <!-- عداد النتائج -->
-        <div class="results-meta">
-          <span id="resultsCount">جاري تحميل العروض...</span>
+        <!-- شريط التوفير الحقيقي -->
+        <div class="savings-meter" id="savingsMeter" hidden>
+          <div class="savings-meter-head">
+            <span>إجمالي التوفير في سلتك دلوقتي</span>
+            <strong id="savingsMeterAmount">وفّرت 0 جنيه</strong>
+          </div>
+          <div class="savings-track" aria-hidden="true">
+            <div class="savings-fill" id="savingsMeterFill"></div>
+          </div>
         </div>
 
-        <!-- شبكة بطاقات العروض -->
-        <div class="offers-grid" id="offersGrid" aria-live="polite"></div>
+        <!-- شبكة العروض -->
+        <div class="offers-grid" id="offersGrid" aria-live="polite">
+          <!-- هياكل تحميل أولية بنفس المقاس -->
+          <div class="skeleton-card span-2"></div>
+          <div class="skeleton-card span-2"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
 
         <!-- حالة عدم وجود نتائج -->
-        <div class="empty-state" id="emptyState" hidden>
-          <p class="empty-title">لم نجد منتجات مطابقة لبحثك</p>
-          <p class="empty-desc">جرّب البحث بكلمة أخرى أو عرض كل الأقسام.</p>
-          <button type="button" class="btn btn-primary" id="resetFiltersBtn">عرض كل العروض</button>
+        <div class="empty-search" id="emptySearch" hidden>
+          <p class="empty-search-title">مالقيناش الصنف ده</p>
+          <p class="empty-search-sub" id="emptySearchQueryText"></p>
+          <div class="empty-search-actions">
+            <button type="button" class="btn btn-primary" id="addMissingToListBtn">ضيفه لطلبك مكتوب</button>
+            <button type="button" class="btn btn-outline" id="resetSearchBtn">امسح البحث</button>
+          </div>
+        </div>
+
+        <!-- حالة فشل تحميل البيانات -->
+        <div class="error-state" id="dataErrorState" hidden>
+          <p>حصل مشكلة في تحميل العروض دلوقتي.</p>
+          <div class="empty-search-actions">
+            <button type="button" class="btn btn-primary" id="retryLoadBtn">إعادة المحاولة</button>
+            <a href="https://wa.me/201116005207" target="_blank" rel="noopener noreferrer" class="btn btn-outline">اطلب على واتساب</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- طريقة الطلب -->
-    <section class="section section-steps" id="how-to-order">
+    <!-- 6. ابنِ قائمة البيت -->
+    <section class="section section-home-list" id="home-list">
       <div class="container">
-        <div class="section-header centered">
-          <span class="section-eyebrow">بأقل عدد من الخطوات</span>
-          <h2 class="section-title">طريقة الطلب من هايبر الإخوة</h2>
+        <div class="section-head-center">
+          <h2 class="section-title">ابنِ قائمة البيت</h2>
+          <p class="section-lead">اكتب أي حاجة ناقصة في البيت، سطر سطر أو الصق قائمتك كاملة، وتتجمع مع العروض في رسالة واتساب واحدة.</p>
         </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-number">1</div>
-            <div class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 6h15l-1.5 9h-12zM6 6 5 3H2m7 18a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>
-              </svg>
-            </div>
-            <h3>اختر منتجاتك</h3>
-            <p>تصفح العروض والأقسام وأضف المنتجات والكميات التي تريدها إلى سلة الطلبات.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-number">2</div>
-            <div class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
-              </svg>
-            </div>
-            <h3>أرسل على واتساب</h3>
-            <p>اكتب اسمك وعنوانك واضغط «إرسال الطلب» لتُفتح رسالة واتساب جاهزة بكل تفاصيل طلبك.</p>
-          </article>
-
-          <article class="step-card">
-            <div class="step-number">3</div>
-            <div class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m3 9 9-6 9 6v11a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9Z"/>
-              </svg>
-            </div>
-            <h3>استلم في البيت</h3>
-            <p>يتم تأكيد طلبك وتجهيزه وتوصيله إلى منزلك بسرعة، طوال الـ 24 ساعة.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- من نحن -->
-    <section class="section section-about" id="about">
-      <div class="container about-grid">
-        <div class="about-content">
-          <span class="section-eyebrow">عن المحل</span>
-          <h2 class="section-title">من نحن</h2>
-          <p class="about-lead">
-            <strong>هايبر الإخوة</strong> هو هايبر ماركت متكامل في قلب منطقة فيصل والهرم بالجيزة،
-            انطلق يوم الاثنين 28 ديسمبر 2026 بهدف واضح: توفير السلع الغذائية والاستهلاكية اليومية
-            بأسعار الجملة للجميع.
-          </p>
-          <p class="about-text">
-            نعمل على مدار <strong>24 ساعة يومياً</strong> لتلبية احتياجات أهالي فيصل والطوابق ودائري مدينة النور
-            والهرم في أي وقت، سواء بالزيارة المباشرة للمحل أو عبر خدمة التوصيل المنزلي السريع.
-          </p>
-
-          <div class="info-placeholder-box">
-            <strong>ملاحظة حول التوصيل:</strong>
-            <span id="deliveryNoteText">رسوم التوصيل ومناطق التغطية: [يُحدد بواسطة إدارة المحل عند تأكيد الطلب على واتساب]</span>
-          </div>
-        </div>
-
-        <div class="about-features">
-          <div class="feature-tile">
-            <span class="feature-badge">جملة</span>
-            <h3>بيع بأسعار الجملة</h3>
-            <p>عروض حقيقية ومستمرة على السلع الأساسية والألبان والمشروبات والسناكس.</p>
-          </div>
-          <div class="feature-tile">
-            <span class="feature-badge">24/7</span>
-            <h3>مفتوح 24 ساعة</h3>
-            <p>في خدمتك صباحاً ومساءً طوال أيام الأسبوع دون توقف.</p>
-          </div>
-          <div class="feature-tile">
-            <span class="feature-badge">توصيل</span>
-            <h3>توصيل منزلي سريع</h3>
-            <p>اطلب عبر واتساب بخطوات بسيطة دون الحاجة لإنشاء حساب أو تسجيل دخول.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- تواصل معنا -->
-    <section class="section section-contact" id="contact">
-      <div class="container">
-        <div class="section-header centered">
-          <span class="section-eyebrow">نحن بالقرب منك</span>
-          <h2 class="section-title">تواصل معنا وموقعنا</h2>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3>أرقام الطلب والتواصل</h3>
-            <div class="contact-list">
-              <a href="https://wa.me/201116005207" target="_blank" rel="noopener noreferrer" class="contact-row">
-                <span class="contact-icon whatsapp-bg" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Z"/>
-                  </svg>
-                </span>
-                <div>
-                  <span class="contact-label">واتساب الطلبات</span>
-                  <strong class="ltr-num">01116005207</strong>
-                </div>
-              </a>
-
-              <a href="tel:01039222284" class="contact-row">
-                <span class="contact-icon phone-bg" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/>
-                  </svg>
-                </span>
-                <div>
-                  <span class="contact-label">هاتف المحل</span>
-                  <strong class="ltr-num">01039222284</strong>
-                </div>
-              </a>
-
-              <div class="contact-row static-row">
-                <span class="contact-icon clock-bg" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
-                    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/>
-                  </svg>
-                </span>
-                <div>
-                  <span class="contact-label">مواعيد العمل</span>
-                  <strong>مفتوح 24 ساعة يومياً</strong>
-                </div>
+        <div class="notebook-layout">
+          <div class="notebook-paper">
+            <div class="notebook-top-bar">
+              <span class="notebook-label">ورقة طلبات البيت</span>
+              <div class="notebook-actions-top">
+                <button type="button" class="btn-chip-ghost" id="repeatLastOrderBtn" hidden>كرر طلبي اللي فات</button>
+                <button type="button" class="btn-chip-ghost danger" id="clearListBtn" hidden>امسح القائمة</button>
               </div>
             </div>
+
+            <!-- أزرار سريعة -->
+            <div class="quick-essentials" aria-label="إضافة سريعة">
+              <span class="quick-label">إضافة سريعة:</span>
+              <button type="button" class="quick-chip" data-quick-item="لبن">+ لبن</button>
+              <button type="button" class="quick-chip" data-quick-item="عيش">+ عيش</button>
+              <button type="button" class="quick-chip" data-quick-item="سكر">+ سكر</button>
+              <button type="button" class="quick-chip" data-quick-item="زيت">+ زيت</button>
+              <button type="button" class="quick-chip" data-quick-item="رز">+ رز</button>
+            </div>
+
+            <!-- حقل الكتابة واللصق -->
+            <form class="list-input-form" id="listInputForm">
+              <input
+                type="text"
+                id="listItemInput"
+                class="list-input"
+                placeholder="اكتب الصنف هنا (مثال: 2 كيلو سكر) أو الصق قائمة كاملة..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary">أضف للورقة</button>
+            </form>
+
+            <!-- اقتراح عرض مطابق أثناء الكتابة -->
+            <div class="offer-match-banner" id="offerMatchBanner" hidden></div>
+
+            <!-- السطور المسطرة -->
+            <ul class="ruled-lines" id="customListUl" aria-label="الأصناف المكتوبة"></ul>
+
+            <!-- تراجع عن مسح القائمة -->
+            <div class="undo-bar" id="listUndoBar" hidden>
+              <span id="listUndoText">اتمسح الصنف</span>
+              <button type="button" class="btn-undo" id="listUndoBtn">رجّع الصنف</button>
+            </div>
+
+            <!-- عربة مرسومة بالأسفل -->
+            <div class="notebook-cart-footer">
+              <div class="drawn-cart-box" id="notebookCartTarget">
+                <svg class="drawn-cart-svg" viewBox="0 0 64 48" aria-hidden="true">
+                  <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 8h10l6 24h28l6-18H18"/>
+                  <circle cx="24" cy="40" r="4" fill="currentColor"/>
+                  <circle cx="46" cy="40" r="4" fill="currentColor"/>
+                </svg>
+                <span id="customListSummary">0 صنف مكتوب في الورقة</span>
+              </div>
+              <button type="button" class="btn btn-primary" id="openCartFromListBtn">راجع طلبك وابعته</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. طريقة الطلب مع موتوسيكل التوصيل -->
+    <section class="section section-steps" id="how-to-order">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="section-title">إزاي تطلب من هايبر الإخوة؟</h2>
+          <p class="section-lead">ثلاث خطوات بسيطة وطلبك يكون عند باب بيتك.</p>
+        </div>
+
+        <div class="delivery-journey" id="deliveryJourney">
+          <!-- الطريق والموتوسيكل -->
+          <div class="road-track" aria-hidden="true">
+            <div class="road-line"></div>
+            <div class="road-fill" id="roadFill"></div>
+            <div class="moto-rider" id="motoRider">
+              <svg viewBox="0 0 64 40" width="54" height="34">
+                <rect x="34" y="6" width="16" height="12" rx="3" fill="#FFC627" stroke="#0F5132" stroke-width="2"/>
+                <path d="M12 26h26l8-10H28l-6 6H12z" fill="#1E8A52" stroke="#0F5132" stroke-width="2"/>
+                <path d="M16 14h6l4 6" fill="none" stroke="#0F5132" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="15" cy="30" r="7" fill="#12261C"/>
+                <circle cx="15" cy="30" r="3" fill="#F5FAF6"/>
+                <circle cx="48" cy="30" r="7" fill="#12261C"/>
+                <circle cx="48" cy="30" r="3" fill="#F5FAF6"/>
+              </svg>
+            </div>
+            <div class="house-goal" id="houseGoal">
+              <svg viewBox="0 0 48 48" width="42" height="42">
+                <path d="M6 22 24 8l18 14v20H6z" fill="#0F5132"/>
+                <rect class="house-window" x="17" y="25" width="14" height="11" rx="2" fill="#2c6e4e"/>
+              </svg>
+            </div>
           </div>
 
-          <div class="contact-card location-card">
-            <h3>عنوان هايبر الإخوة</h3>
-            <p class="address-text">
-              حمد ياسين، الطوابق، فيصل، دائري مدينة النور، الهرم، الجيزة، مصر
+          <div class="steps-cards">
+            <article class="journey-step" data-step="1">
+              <span class="step-num">1</span>
+              <h3>اختار</h3>
+              <p>اختار من العروض أو اكتب قائمة البيت في ورقة الطلبات.</p>
+            </article>
+            <article class="journey-step" data-step="2">
+              <span class="step-num">2</span>
+              <h3>ابعت</h3>
+              <p>اكتب اسمك وعنوانك وابعت الطلب جاهز على واتساب بضغطة واحدة.</p>
+            </article>
+            <article class="journey-step" data-step="3">
+              <span class="step-num">3</span>
+              <h3>استلم</h3>
+              <p>نأكد معاك الطلب ويوصلك لحد باب البيت في أي وقت على مدار 24 ساعة.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. من نحن والعنوان والتواصل -->
+    <section class="section section-contact" id="contact">
+      <div class="sky-backdrop" id="skyBackdrop" aria-hidden="true"></div>
+      <div class="container contact-wrap">
+        <div class="about-banner">
+          <div class="about-text-col">
+            <h2 class="section-title light-title">هايبر الإخوة — في قلب فيصل والهرم</h2>
+            <p class="about-two-lines">
+              هايبر ماركت يوفر كل السلع الغذائية والاستهلاكية بأسعار الجملة لأهالي فيصل والهرم والطوابق.
+              خدمة توصيل منزلي متاحة طوال اليوم، ورسوم التوصيل تُحدد عند تأكيد الطلب على واتساب.
             </p>
-            <p class="address-hint">
-              يمكنك فتح موقع المحل مباشرة على خرائط جوجل للوصول بسهولة.
-            </p>
-            <div class="location-actions">
+          </div>
+
+          <!-- لافتة نيون مفتوح 24 ساعة -->
+          <div class="neon-sign" id="neonSign" aria-label="مفتوح 24 ساعة">
+            <span class="neon-top">مفتوح</span>
+            <strong class="neon-main">24 ساعة</strong>
+          </div>
+        </div>
+
+        <div class="contact-cards-grid">
+          <div class="address-card">
+            <h3>العنوان</h3>
+            <p class="address-line" id="storeAddressText">حمد ياسين، الطوابق، فيصل، دائري مدينة النور، الهرم، الجيزة</p>
+            <div class="address-btns">
               <a
                 href="https://www.google.com/maps/search/?api=1&query=%D8%AD%D9%85%D8%AF+%D9%8A%D8%A7%D8%B3%D9%8A%D9%86+%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D8%A8%D9%82+%D9%81%D9%8A%D8%B5%D9%84+%D8%AF%D8%A7%D8%A6%D8%B1%D9%8A+%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D8%A7%D9%84%D9%86%D9%88%D8%B1+%D8%A7%D9%84%D9%87%D8%B1%D9%85+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-primary btn-block"
+                class="btn btn-primary"
               >
-                <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>
-                </svg>
-                فتح الموقع على خرائط جوجل
+                افتح على خرائط جوجل
               </a>
+              <button type="button" class="btn btn-outline" id="copyAddressBtn">
+                انسخ العنوان
+              </button>
+            </div>
+          </div>
+
+          <div class="direct-contact-card">
+            <h3>كلمنا أو اطلب مباشرة</h3>
+            <div class="magnetic-btns">
               <a
                 href="https://wa.me/201116005207"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-outline btn-block"
+                class="btn btn-whatsapp btn-lg magnetic-btn"
               >
-                راسلنا على واتساب الآن
+                <span>واتساب الطلبات:</span>
+                <strong class="ltr-num">01116005207</strong>
+              </a>
+              <a
+                href="tel:01039222284"
+                class="btn btn-primary btn-lg magnetic-btn"
+              >
+                <span>تليفون المحل:</span>
+                <strong class="ltr-num">01039222284</strong>
               </a>
             </div>
           </div>
@@ -435,166 +579,171 @@
     </section>
   </main>
 
-  <!-- تذييل الموقع -->
+  <!-- 9. التذييل بحافة مظلة محل -->
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="awning-edge" aria-hidden="true"></div>
+    <div class="container footer-inner">
       <div class="footer-brand">
-        <div class="footer-logo-wrap">
-          <img src="assets/images/logo.png" alt="هايبر الإخوة" width="120" height="60" />
+        <div class="footer-logo-box">
+          <img src="assets/images/logo.png" alt="هايبر الإخوة" width="120" height="60" loading="lazy" />
         </div>
-        <p>هايبر الإخوة — بيع بأسعار الجملة. خدمة 24 ساعة وتوصيل منزلي سريع في فيصل والهرم.</p>
+        <p>هايبر الإخوة — بيع بأسعار الجملة. مفتوح 24 ساعة في فيصل والهرم.</p>
+        <button type="button" class="btn btn-yellow-solid" id="shareOffersBtn">
+          شارك العروض مع جارك
+        </button>
       </div>
 
-      <div class="footer-links">
+      <div class="footer-col">
         <h4>روابط سريعة</h4>
-        <a href="#offers">العروض الحالية</a>
-        <a href="#categories">الأقسام</a>
-        <a href="#how-to-order">طريقة الطلب</a>
-        <a href="#about">من نحن</a>
-        <a href="#contact">تواصل معنا</a>
+        <a href="#offers-section">العروض</a>
+        <a href="#home-list">قائمة البيت</a>
+        <a href="#how-to-order">إزاي تطلب</a>
+        <a href="#contact">كلمنا</a>
       </div>
 
-      <div class="footer-info">
-        <h4>البيانات الأساسية</h4>
-        <p>العنوان: حمد ياسين، الطوابق، فيصل، دائري مدينة النور، الهرم، الجيزة</p>
+      <div class="footer-col">
+        <h4>البيانات</h4>
+        <p>حمد ياسين، الطوابق، فيصل، دائري مدينة النور، الهرم، الجيزة</p>
         <p>واتساب: <a href="https://wa.me/201116005207" class="ltr-num">01116005207</a></p>
         <p>هاتف: <a href="tel:01039222284" class="ltr-num">01039222284</a></p>
-        <p>المواعيد: مفتوح 24 ساعة</p>
+        <p>المواعيد: 24 ساعة</p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span>© <span id="currentYear">2026</span> هايبر الإخوة — جميع الحقوق محفوظة.</span>
-        <span class="footer-disclaimer">العروض حتى نفاد الكمية أو تغيير الأسعار.</span>
+      <div class="container footer-bottom-row">
+        <span>© 2026 هايبر الإخوة</span>
+        <span>العروض حتى نفاد الكمية أو تغيير الأسعار</span>
       </div>
     </div>
   </footer>
 
-  <!-- شريط سلة عائم للموبايل (يظهر عند وجود منتجات في السلة) -->
+  <!-- شريط سلة سفلي للموبايل -->
   <div class="mobile-cart-bar" id="mobileCartBar" hidden>
     <button type="button" class="mobile-cart-bar-btn" id="mobileCartBarBtn">
-      <span class="mobile-cart-summary">
-        <span class="mobile-cart-count" id="mobileCartCount">0</span>
-        <span>عرض السلة وإرسال الطلب</span>
+      <span class="mobile-bar-right">
+        <span class="mobile-bar-count" id="mobileBarCount">0</span>
+        <span>طلبك</span>
       </span>
-      <strong id="mobileCartTotal">0 جنيه</strong>
+      <span class="mobile-bar-left">
+        <strong id="mobileBarTotal">0 جنيه</strong>
+        <small id="mobileBarSavings" hidden></small>
+      </span>
     </button>
   </div>
 
-  <!-- زرا اتصال وواتساب عائمان على الموبايل -->
-  <div class="floating-actions" aria-label="تواصل سريع">
-    <a
-      href="tel:01039222284"
-      class="fab fab-call"
-      aria-label="اتصال هاتفي بـ هايبر الإخوة"
-      title="اتصال: 01039222284"
-    >
+  <!-- أزرار اتصال وواتساب عائمة على الموبايل -->
+  <div class="floating-fabs" id="floatingFabs" aria-label="تواصل سريع">
+    <a href="tel:01039222284" class="fab fab-phone" aria-label="اتصال هاتفي 01039222284">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/>
       </svg>
     </a>
-    <a
-      href="https://wa.me/201116005207"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="fab fab-whatsapp"
-      aria-label="مراسلة هايبر الإخوة على واتساب"
-      title="واتساب: 01116005207"
-    >
+    <a href="https://wa.me/201116005207" target="_blank" rel="noopener noreferrer" class="fab fab-wa" aria-label="واتساب 01116005207">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.47-4.45 9.88-9.89 9.88Z"/>
+        <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Z"/>
       </svg>
     </a>
   </div>
 
-  <!-- درج سلة الطلبات -->
+  <!-- 13. درج السلة وفاتورة الكاشير -->
   <div class="cart-backdrop" id="cartBackdrop" hidden></div>
   <aside
     class="cart-drawer"
     id="cartDrawer"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="cartDrawerTitle"
+    aria-labelledby="cartTitle"
     hidden
   >
-    <div class="cart-header">
+    <div class="receipt-zigzag-top" aria-hidden="true"></div>
+    <div class="cart-drawer-head">
       <div>
-        <h2 id="cartDrawerTitle">سلة الطلبات</h2>
-        <span class="cart-header-sub" id="cartHeaderSub">0 منتج</span>
+        <h2 id="cartTitle">طلبك</h2>
+        <span class="receipt-meta" id="receiptMeta">فاتورة هايبر الإخوة التقديرية</span>
       </div>
-      <div class="cart-header-btns">
-        <button type="button" class="btn-text-danger" id="clearCartBtn" hidden>تفريغ السلة</button>
-        <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
+      <div class="cart-head-actions">
+        <button type="button" class="btn-clear-cart" id="clearCartBtn" hidden>امسح السلة</button>
+        <button type="button" class="btn-close-cart" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
       </div>
     </div>
 
-    <div class="cart-body" id="cartBody">
-      <!-- يتم تعبئة المنتجات هنا -->
-    </div>
+    <div class="cart-drawer-scroll" id="cartDrawerScroll">
+      <!-- شريط تراجع عن حذف صنف -->
+      <div class="undo-bar" id="cartUndoBar" hidden>
+        <span id="cartUndoText">اتمسح الصنف</span>
+        <button type="button" class="btn-undo" id="cartUndoBtn">رجّع الصنف</button>
+      </div>
 
-    <div class="cart-footer" id="cartFooter" hidden>
-      <div class="cart-totals">
-        <div class="total-row">
+      <!-- قائمة الأصناف -->
+      <div class="receipt-body" id="receiptBody"></div>
+
+      <!-- ملخص الفاتورة والنموذج -->
+      <div class="receipt-summary" id="receiptSummary" hidden>
+        <div class="receipt-divider" aria-hidden="true"></div>
+
+        <div class="receipt-total-row">
           <span>الإجمالي التقديري</span>
-          <strong class="total-amount" id="cartTotalAmount">0 جنيه</strong>
+          <strong class="receipt-total-num" id="receiptTotalNum">0 جنيه</strong>
         </div>
-        <p class="tbd-note" id="cartTbdNote" hidden>
-          * يوجد منتج سعره يُحدد لاحقاً، وسيتم تأكيد سعره معك على واتساب.
+
+        <div class="savings-stamp" id="savingsStamp" hidden>
+          <span id="savingsStampText">وفّرت 0 جنيه</span>
+        </div>
+
+        <p class="receipt-tbd-note" id="receiptTbdNote" hidden>
+          * في صنف بدون سعر محدد: السعر هنأكده معاك على واتساب.
         </p>
-        <p class="delivery-small-note">
+        <p class="receipt-delivery-note">
           رسوم التوصيل تُحدد عند تأكيد الطلب على واتساب.
         </p>
+
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="field-group">
+            <label for="customerName">اسمك <span class="req">*</span></label>
+            <input type="text" id="customerName" name="customerName" placeholder="اكتب اسمك" autocomplete="name" required />
+            <span class="field-error" id="nameError" role="alert" hidden>اكتب اسمك علشان نعرفك</span>
+          </div>
+
+          <div class="field-group">
+            <label for="customerAddress">عنوانك بالتفصيل <span class="req">*</span></label>
+            <input type="text" id="customerAddress" name="customerAddress" placeholder="الطوابق، شارع ...، عمارة ...، الدور ..." autocomplete="street-address" required />
+            <span class="field-error" id="addressError" role="alert" hidden>اكتب العنوان علشان نوصلك</span>
+          </div>
+
+          <div class="field-group">
+            <label for="customerNotes">ملاحظات</label>
+            <input type="text" id="customerNotes" name="customerNotes" placeholder="مثال: الدور الثالث أو وقت التوصيل المناسب" />
+          </div>
+
+          <label class="save-info-check">
+            <input type="checkbox" id="saveCustomerInfo" />
+            <span>احفظ اسمي وعنواني على الجهاز للطلب الجاي</span>
+          </label>
+
+          <button type="submit" class="btn btn-whatsapp btn-lg btn-block" id="sendWhatsAppBtn">
+            ابعت الطلب على واتساب
+          </button>
+
+          <button type="button" class="btn btn-outline btn-block" id="copyOrderBtn">
+            نسخ نص الطلب (لو واتساب مفتحش)
+          </button>
+        </form>
       </div>
-
-      <form class="checkout-form" id="checkoutForm" novalidate>
-        <div class="form-group">
-          <label for="customerName">الاسم <span class="req">*</span></label>
-          <input
-            type="text"
-            id="customerName"
-            name="customerName"
-            placeholder="مثال: أحمد محمد"
-            required
-            autocomplete="name"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="customerAddress">العنوان بالتفصيل <span class="req">*</span></label>
-          <input
-            type="text"
-            id="customerAddress"
-            name="customerAddress"
-            placeholder="مثال: الطوابق فيصل، شارع ...، عمارة ...، الدور ..."
-            required
-            autocomplete="street-address"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="customerNotes">ملاحظات إضافية (اختياري)</label>
-          <input
-            type="text"
-            id="customerNotes"
-            name="customerNotes"
-            placeholder="مثال: نكهة المشروب أو الكانز المطلوبة"
-          />
-        </div>
-
-        <p class="form-error" id="formError" role="alert" hidden></p>
-
-        <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Z"/>
-          </svg>
-          إرسال الطلب على واتساب
-        </button>
-      </form>
     </div>
+    <div class="receipt-zigzag-bottom" aria-hidden="true"></div>
   </aside>
 
-  <!-- إشعار سريع عند الإضافة للسلة -->
+  <!-- نافذة تكبير صورة المنتج -->
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="تكبير صورة المنتج" hidden>
+    <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="إغلاق">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- إشعار Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="data/offers.js"></script>

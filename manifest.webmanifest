@@ -1,0 +1,23 @@
+{
+  "name": "هايبر الإخوة — بيع بأسعار الجملة",
+  "short_name": "هايبر الإخوة",
+  "description": "عروض هايبر الإخوة في فيصل والهرم بأسعار الجملة على مدار 24 ساعة مع توصيل منزلي سريع.",
+  "start_url": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F5FAF6",
+  "theme_color": "#0F5132",
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
